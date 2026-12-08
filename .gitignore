@@ -1,0 +1,17 @@
+
+# Generated memes and uploaded files
+static/uploads/*
+
+# Keep the uploads folder in the repository
+!static/uploads/.gitkeep
+
+# Python temporary files
+__pycache__/
+*.pyc
+
+# Virtual environments
+.venv/
+venv/
+
+# VS Code settings
+.vscode/

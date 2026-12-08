@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Meme Generator</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <header class="header">
+            <div class="logo">😂</div>
+            <h1>Meme Generator</h1>
+            <p>Ustvari svoj meme in nasmej svet!</p>
+        </header>
+
+        <section class="generator-card">
+
+            <h2>Ustvari svoj meme</h2>
+
+            <p class="description">
+                Naloži sliko ali animirani GIF, dodaj besedilo
+                in ustvari svoj meme.
+            </p>
+
+            {% if error %}
+                <div class="error-message">
+                    {{ error }}
+                </div>
+            {% endif %}
+
+            <form method="POST"
+                  action="/"
+                  enctype="multipart/form-data">
+
+                <div class="form-group">
+                    <label for="image">Izberi sliko ali GIF</label>
+
+                    <input
+                        type="file"
+                        id="image"
+                        name="image"
+                        accept=".jpg,.jpeg,.png,.gif"
+                        required
+                    >
+
+                    <small>Podprti formati: JPG, PNG in GIF (do 16 MB)</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="top_text">Zgornji tekst</label>
+
+                    <input
+                        type="text"
+                        id="top_text"
+                        name="top_text"
+                        placeholder="Vpiši zgornji tekst..."
+                        maxlength="200"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="bottom_text">Spodnji tekst</label>
+
+                    <input
+                        type="text"
+                        id="bottom_text"
+                        name="bottom_text"
+                        placeholder="Vpiši spodnji tekst..."
+                        maxlength="200"
+                    >
+                </div>
+
+                <button type="submit" class="generate-button">
+                    😂 GENERIRAJ MEME
+                </button>
+
+            </form>
+
+        </section>
+
+        {% if generated_image %}
+
+        <section class="result-card">
+
+            <h2>Tvoj ustvarjeni meme!</h2>
+
+            <div class="result-image">
+                <img
+                    src="{{ generated_image }}"
+                    alt="Ustvarjeni meme"
+                >
+            </div>
+
+            <a href="{{ generated_image }}"
+               download
+               class="download-button">
+                ⬇ Prenesi meme
+            </a>
+
+        </section>
+
+        {% endif %}
+
+        <footer>
+            <p>Meme Generator | Izdelano s Python, Flask in Pillow</p>
+        </footer>
+
+    </main>
+
+</body>
+</html>
